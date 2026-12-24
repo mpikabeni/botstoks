@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model File {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique
+  fileId    String
+  type      String
+  name      String?
+  caption   String?
+  views     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+// Envois à supprimer : gardés en base pour survivre aux redémarrages
+model Delivery {
+  id         Int      @id @default(autoincrement())
+  chatId     BigInt
+  messageId  Int
+  warningId  Int?
+  code       String
+  deleteAt   DateTime
+
+  @@index([deleteAt])
+}
