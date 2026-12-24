@@ -1,0 +1,17 @@
+{
+  "name": "bot-stockage",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "prisma db push",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "prisma": "^6.19.0",
+    "express": "^4.21.2",
+    "grammy": "^1.38.0",
+    "dotenv": "^16.4.7"
+  }
+}
